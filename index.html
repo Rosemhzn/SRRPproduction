@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AI Video Services - SR Production</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-surface": "#e5e2e1",
+                "inverse-primary": "#735c00",
+                "on-primary-container": "#554300",
+                "outline": "#99907c",
+                "on-secondary-fixed-variant": "#693c00",
+                "on-tertiary-container": "#454544",
+                "tertiary-container": "#b4b2b2",
+                "surface-container-low": "#1c1b1b",
+                "on-tertiary-fixed-variant": "#474746",
+                "surface-container-lowest": "#0e0e0e",
+                "inverse-on-surface": "#313030",
+                "secondary-fixed-dim": "#ffb870",
+                "primary-fixed-dim": "#e9c349",
+                "on-secondary": "#4a2800",
+                "primary": "#f2ca50",
+                "on-primary-fixed-variant": "#574500",
+                "on-primary-fixed": "#241a00",
+                "on-error": "#690005",
+                "primary-fixed": "#ffe088",
+                "surface-tint": "#e9c349",
+                "surface": "#131313",
+                "inverse-surface": "#e5e2e1",
+                "on-primary": "#3c2f00",
+                "secondary-container": "#804a00",
+                "on-tertiary": "#313030",
+                "secondary": "#ffb870",
+                "on-surface-variant": "#d0c5af",
+                "error": "#ffb4ab",
+                "primary-container": "#d4af37",
+                "background": "#131313",
+                "error-container": "#93000a",
+                "surface-container": "#201f1f",
+                "tertiary-fixed": "#e5e2e1",
+                "outline-variant": "#4d4635",
+                "surface-dim": "#131313",
+                "tertiary": "#d0cdcd",
+                "on-error-container": "#ffdad6",
+                "surface-container-high": "#2a2a2a",
+                "surface-variant": "#353534",
+                "on-background": "#e5e2e1",
+                "surface-container-highest": "#353534",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "surface-bright": "#3a3939",
+                "on-secondary-fixed": "#2c1600",
+                "secondary-fixed": "#ffdcbe",
+                "on-secondary-container": "#ffc184",
+                "on-tertiary-fixed": "#1c1b1b"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "sm": "8px",
+                "lg": "24px",
+                "margin": "32px",
+                "xl": "48px",
+                "md": "16px",
+                "unit": "4px",
+                "xs": "4px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Space Grotesk"
+                ],
+                "headline-lg": [
+                        "Space Grotesk"
+                ],
+                "headline-xl": [
+                        "Space Grotesk"
+                ],
+                "body-md": [
+                        "Space Grotesk"
+                ],
+                "headline-md": [
+                        "Space Grotesk"
+                ],
+                "label-md": [
+                        "Space Grotesk"
+                ],
+                "label-sm": [
+                        "Space Grotesk"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-xl": [
+                        "48px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.04em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "letterSpacing": "0em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.1em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/10 bg-neutral-950/80 backdrop-blur-xl shadow-[0_0_20px_rgba(212,175,55,0.1)] font-['Space_Grotesk'] tracking-tight">
+<div class="flex justify-between items-center h-20 px-8 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-[#D4AF37] uppercase">SR Production</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#D4AF37] border-b-2 border-[#D4AF37] pb-1 hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">AI Video</a>
+<a class="text-neutral-400 hover:text-white transition-colors hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">Custom Video</a>
+<a class="text-neutral-400 hover:text-white transition-colors hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">Learning Hub</a>
+<a class="text-neutral-400 hover:text-white transition-colors hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">Inquiry</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#D4AF37] hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<button class="bg-[#D4AF37] text-neutral-950 px-6 py-2 font-bold hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform">Get Started</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-xl pb-lg px-margin overflow-hidden flex flex-col items-center justify-center min-h-[614px]">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover opacity-20" data-alt="A cinematic, ultra-wide angle view of an abstract, futuristic server room filled with glowing blue and cyan neon light strips illuminating dark metallic surfaces. The atmosphere is deeply technological and mysterious, embodying the 'Dark Cinematic' aesthetic of high-end AI processing. The lighting is low-key with intense specular highlights reflecting off glossy glass panels." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC07rKdl5HgvH2WEfek3nx3NvFZMkj69Bvh4JgAiqKJYWzWEWP4pQsl7_FbbsBWObEtZTXLarpFLnsrE1UXFVwtLozw9IjxfdDz_aGg0z_Safn3xnTiVnqp5JeHjT8_ji_iAlOOhYuDdP44yISXy_fO5I6iCGWDp-coitC-NrBs-7NX062JXJ4_Mvwc9uOh9ugPCCNktBygQnaa6FJdZ40xAE9DKNKGzGptqNtr_VZKX6ML0cSsx0DFJ_V7V13x9tRv3ygk1ITRTdpz">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+</div>
+<div class="relative z-10 text-center max-w-4xl mx-auto space-y-md">
+<h1 class="font-headline-xl text-headline-xl text-primary-fixed-dim drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]">Cinematic Intelligence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Transform your creative vision into high-end production reality through the raw computational power of advanced AI video synthesis.</p>
+<div class="pt-sm flex gap-4 justify-center">
+<button class="bg-primary-fixed-dim text-surface-container-lowest font-label-sm text-label-sm px-8 py-4 uppercase tracking-widest hover:bg-primary-fixed transition-colors border border-primary-fixed-dim shadow-[0_0_20px_rgba(212,175,55,0.3)]">Start Project</button>
+<button class="bg-transparent text-primary-fixed-dim font-label-sm text-label-sm px-8 py-4 uppercase tracking-widest hover:bg-primary-fixed-dim/10 transition-colors border border-primary-fixed-dim">View Gallery</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow px-margin pb-xl space-y-xl max-w-screen-2xl mx-auto w-full">
+<!-- Process Section -->
+<section class="space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface text-center mb-lg">The Synthesis Pipeline</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Step 1 -->
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg relative overflow-hidden group hover:border-primary-fixed-dim/50 transition-colors">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed-dim/5 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-primary-fixed-dim/20 transition-all"></div>
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-sm block" data-icon="data_object" style="font-variation-settings: &quot;FILL&quot; 1;">data_object</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Ingestion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">We process your narrative framework, visual references, and brand constraints into high-dimensional latent space parameters.</p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg relative overflow-hidden group hover:border-primary-fixed-dim/50 transition-colors">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed-dim/5 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-secondary-fixed-dim/20 transition-all"></div>
+<span class="material-symbols-outlined text-4xl text-secondary-fixed-dim mb-sm block" data-icon="blur_on" style="font-variation-settings: &quot;FILL&quot; 1;">blur_on</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Generation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our custom diffusion models render initial frames, focusing on cinematic lighting, hyper-realistic textures, and precise physical dynamics.</p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container border border-outline-variant p-md rounded-lg relative overflow-hidden group hover:border-primary-fixed-dim/50 transition-colors">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed-dim/5 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-primary-fixed-dim/20 transition-all"></div>
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-sm block" data-icon="movie_edit" style="font-variation-settings: &quot;FILL&quot; 1;">movie_edit</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Refinement</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Human operators execute temporal smoothing, color grading, and upscale processes to achieve true cinematic resolution.</p>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface text-center mb-lg">Production Tiers</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-4xl mx-auto">
+<!-- Tier 1 -->
+<div class="bg-surface-container-low border border-outline-variant p-lg rounded-xl flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">Studio Standard</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">High-quality AI generation suitable for digital campaigns and social media presence.</p>
+<div class="font-headline-xl text-primary-fixed-dim text-4xl mb-md">Rs 2,500 <span class="font-body-md text-sm text-on-surface-variant uppercase tracking-wider">/ project</span></div>
+<ul class="space-y-unit mb-lg flex-grow">
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> Up to 60 seconds</li>
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> 1080p Resolution</li>
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> 2 Revision Cycles</li>
+</ul>
+<button class="w-full bg-transparent text-primary-fixed-dim font-label-sm text-label-sm py-3 border border-primary-fixed-dim hover:bg-primary-fixed-dim/10 transition-colors uppercase">Select Tier</button>
+</div>
+<!-- Tier 2 -->
+<div class="bg-surface-container border border-primary-fixed-dim/50 p-lg rounded-xl flex flex-col relative shadow-[0_0_30px_rgba(212,175,55,0.1)]">
+<div class="absolute top-0 right-0 bg-primary-fixed-dim text-surface-container-lowest font-label-sm text-[10px] px-3 py-1 uppercase tracking-widest rounded-bl-lg">Recommended</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">Cinematic Pro</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Broadcast-ready AI sequences with meticulous temporal consistency and advanced upscaling.</p>
+<div class="font-headline-xl text-primary-fixed-dim text-4xl mb-md">$8,500 <span class="font-body-md text-sm text-on-surface-variant uppercase tracking-wider">/ project</span></div>
+<ul class="space-y-unit mb-lg flex-grow">
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> Up to 3 minutes</li>
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> 4K Ultra-HD Resolution</li>
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> Unlimited Revisions</li>
+<li class="flex items-center text-on-surface font-body-md text-body-md"><span class="material-symbols-outlined text-secondary-fixed-dim mr-2 text-sm" data-icon="check_circle">check_circle</span> Dedicated Art Director</li>
+</ul>
+<button class="w-full bg-primary-fixed-dim text-surface-container-lowest font-label-sm text-label-sm py-3 hover:bg-primary-fixed transition-colors uppercase shadow-[0_0_15px_rgba(212,175,55,0.3)]">Select Tier</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-white/5 bg-neutral-950 font-['Space_Grotesk'] text-xs uppercase tracking-widest px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-neutral-100 font-bold">© 2024 SR Production. Cinematic Excellence through AI.</div>
+<div class="flex gap-4">
+<a class="text-neutral-600 hover:text-[#D4AF37] transition-colors" href="#">Privacy Policy</a>
+<a class="text-neutral-600 hover:text-[#D4AF37] transition-colors" href="#">Terms of Service</a>
+<a class="text-neutral-600 hover:text-[#D4AF37] transition-colors" href="#">Careers</a>
+<a class="text-neutral-600 hover:text-[#D4AF37] transition-colors" href="#">Press Kit</a>
+</div>
+</footer>
+
+
+</body></html>
